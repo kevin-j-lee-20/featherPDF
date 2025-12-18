@@ -1,0 +1,97 @@
+<Window x:Class="PdfReaderApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:PdfReaderApp.Views"
+        mc:Ignorable="d"
+        FlowDirection="LeftToRight" xml:lang="en-US"
+        Title="Feather PDF" Height="900" Width="1400" MinWidth="900" MinHeight="600">
+    <Window.Resources>
+        <Style TargetType="{x:Type Popup}" x:Key="MenuPopupStyle">
+            <Setter Property="Placement" Value="Bottom"/>
+            <Setter Property="PlacementTarget" Value="{Binding RelativeSource={RelativeSource AncestorType=MenuItem}}"/>
+            <Setter Property="HorizontalOffset" Value="0"/>
+            <Setter Property="VerticalOffset" Value="0"/>
+        </Style>
+        <Style TargetType="{x:Type MenuItem}">
+            <Setter Property="StaysOpenOnClick" Value="False"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="FlowDirection" Value="LeftToRight"/>
+            <Style.Triggers>
+                <Trigger Property="Role" Value="TopLevelHeader">
+                    <Setter Property="Padding" Value="7,3,8,3"/>
+                </Trigger>
+                <Trigger Property="Role" Value="SubmenuHeader">
+                    <Setter Property="Padding" Value="7,3,8,3"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <DockPanel HorizontalAlignment="Stretch">
+        <Menu DockPanel.Dock="Top" FlowDirection="LeftToRight" xml:lang="en-US" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+        <Menu.ItemsPanel>
+            <ItemsPanelTemplate>
+                <WrapPanel IsItemsHost="True" HorizontalAlignment="Left"/>
+            </ItemsPanelTemplate>
+        </Menu.ItemsPanel>
+            <MenuItem x:Name="FileMenuItem" Header="_File" FlowDirection="LeftToRight" xml:lang="en-US">
+                <MenuItem Header="_Open" Click="OpenFile" InputGestureText="Ctrl+O"/>
+                <MenuItem Header="_Save" Click="SaveFile" InputGestureText="Ctrl+S"/>
+                <MenuItem Header="Save _As..." Click="SaveFileAs" InputGestureText="Ctrl+Shift+S"/>
+                <Separator/>
+                <MenuItem Header="_Print" Click="PrintFile" InputGestureText="Ctrl+P"/>
+            </MenuItem>
+            <MenuItem x:Name="ViewMenuItem" Header="_View" FlowDirection="LeftToRight" xml:lang="en-US">
+                <MenuItem Header="Rotate _Left" Click="RotateLeft"/>
+                <MenuItem Header="Rotate _Right" Click="RotateRight"/>
+                <Separator/>
+                <MenuItem Header="Zoom">
+                    <MenuItem Header="75%" Tag="0.75" Click="SetZoom"/>
+                    <MenuItem Header="100%" Tag="1.0" Click="SetZoom"/>
+                    <MenuItem Header="125%" Tag="1.25" Click="SetZoom"/>
+                    <MenuItem Header="150%" Tag="1.5" Click="SetZoom"/>
+                    <MenuItem Header="200%" Tag="2.0" Click="SetZoom"/>
+                    <Separator/>
+                    <MenuItem Header="Custom">
+                        <StackPanel Orientation="Horizontal" Margin="10,5">
+                            <Slider x:Name="ZoomSlider" Width="150" Minimum="0.75" Maximum="2.5" SmallChange="0.05" LargeChange="0.25"
+                                    Value="1" ValueChanged="ZoomChanged" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding ElementName=ZoomSlider, Path=Value, StringFormat={}{0:P0}}" 
+                                       VerticalAlignment="Center" Margin="8,0,0,0" MinWidth="40"/>
+                        </StackPanel>
+                    </MenuItem>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem x:Name="SignatureMenuItem" Header="_Signature" FlowDirection="LeftToRight" xml:lang="en-US">
+                <MenuItem Header="_New Signature..." Click="CreateSignature"/>
+                <MenuItem Header="_Place Signature" Click="BeginSignaturePlacement"/>
+                <MenuItem Header="_Clear All Signatures" Click="ClearSignatures"/>
+                <Separator/>
+                <MenuItem Header="Signature Size">
+                    <StackPanel Orientation="Horizontal" Margin="10,5">
+                        <Slider x:Name="SignatureSizeSlider" Width="150" Minimum="0.3" Maximum="2.5" Value="0.5" SmallChange="0.1" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding ElementName=SignatureSizeSlider, Path=Value, StringFormat={}{0:0%}}" 
+                                   VerticalAlignment="Center" Margin="8,0,0,0" MinWidth="40"/>
+                    </StackPanel>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusText" Text="Ready"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="FileLabel" Text="No file"/>
+            </StatusBarItem>
+        </StatusBar>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <ScrollViewer x:Name="DocumentScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <StackPanel x:Name="PagesHost" Margin="30" />
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

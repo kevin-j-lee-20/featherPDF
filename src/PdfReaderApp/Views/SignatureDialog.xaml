@@ -1,0 +1,16 @@
+<Window x:Class="PdfReaderApp.Views.SignatureDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create Signature" Height="500" Width="900" WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize" MinHeight="400" MinWidth="600">
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top">
+            <Button Content="Clear" Click="ClearCanvas"/>
+        </ToolBar>
+        <InkCanvas x:Name="SignatureCanvas" Background="WhiteSmoke" Margin="12" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Bottom" Margin="12">
+            <Button Content="Cancel" Margin="0,0,8,0" Width="100" Click="Cancel"/>
+            <Button Content="Use Signature" Width="140" Click="Accept"/>
+        </StackPanel>
+    </DockPanel>
+</Window>
